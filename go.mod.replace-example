@@ -1,0 +1,10 @@
+# Not a real go.mod (hence the .replace-example suffix, so `go` ignores it).
+#
+# Append the block below to go.mod to build against a local, unpublished
+# checkout of shared-lib instead of the Git-tagged version — see
+# go-multimodule-poc/docs/experiments.md#6 for the full before/after
+# transcript this reproduces.
+#
+#   replace github.com/abhi4u1947/go-multimodule-poc/entities/shared-lib => ../go-multimodule-poc/entities/shared-lib
+#
+# Remove the line to snap back to the Git-resolved version in `require`.
