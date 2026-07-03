@@ -1,0 +1,8 @@
+github.com/abhi4u1947/go-multimodule-poc/entities/shared-lib v1.1.0 h1:nq7mh1IAdexyQkbTrVqQJ+OOJNIHlasIySWqbkbYF8s=
+github.com/abhi4u1947/go-multimodule-poc/entities/shared-lib v1.1.0/go.mod h1:LuvN7kp6upUmjw72d+VlykZ+ewjj23uOl65y0jMO7PM=
+github.com/abhi4u1947/go-multimodule-poc/entities/shopping-svc v1.1.0 h1:nkKlyS6i2uQIKUQmNAWewaviLQjv5cfIPpCfzLznNzU=
+github.com/abhi4u1947/go-multimodule-poc/entities/shopping-svc v1.1.0/go.mod h1:7moB4yBS8zpyBYT3yjLWEG9Lcdc7mdrmRHNO/dxlzYY=
+github.com/abhi4u1947/go-multimodule-poc/entities/shopping-svc/estargz v0.18.2 h1:o7dRget40Cg180yHk/HlwZQgA9Sg75KLVz8fdup5LKU=
+github.com/abhi4u1947/go-multimodule-poc/entities/shopping-svc/estargz v0.18.2/go.mod h1:uKPVJyAb4SiVM/2ICospAWm3EIBjReXYwK4zSGcMyAI=
+github.com/abhi4u1947/go-multimodule-poc/entities/shopping-svc/ipfs v0.18.2 h1:zgE/kLKYLiZbzhA2AyvaixRULEUDnLSh1ivTTQe409s=
+github.com/abhi4u1947/go-multimodule-poc/entities/shopping-svc/ipfs v0.18.2/go.mod h1:ccPLUq+O98H1NjwckA9er5COyC1/z5yxgTyuLjUQx3M=
