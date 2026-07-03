@@ -1,0 +1,78 @@
+name: Auto-update go-multimodule-poc dependencies
+
+# Dependabot (.github/dependabot.yml) already checks daily and opens PRs for
+# new tags on its own schedule. This workflow exists for the immediate,
+# event-driven half of that: go-multimodule-poc's release workflow can send
+# a repository_dispatch the moment it tags a new version, so this repo picks
+# it up right away instead of waiting for Dependabot's next run. It's also
+# runnable on its own schedule/manually as a fallback in case the dispatch
+# never arrives (e.g. CONSUMER_DISPATCH_TOKEN isn't configured on the
+# producer side yet).
+on:
+  repository_dispatch:
+    types: [module-released]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache-dependency-path: go.sum
+
+      - name: bump the specific module from the dispatch payload
+        if: github.event_name == 'repository_dispatch'
+        run: go get "${{ github.event.client_payload.module_path }}@${{ github.event.client_payload.version }}"
+
+      - name: bump all go-multimodule-poc modules to latest (schedule/manual)
+        if: github.event_name != 'repository_dispatch'
+        run: |
+          for m in \
+            github.com/abhi4u1947/go-multimodule-poc/entities/shared-lib \
+            github.com/abhi4u1947/go-multimodule-poc/entities/shopping-svc \
+            github.com/abhi4u1947/go-multimodule-poc/entities/shopping-svc/estargz \
+            github.com/abhi4u1947/go-multimodule-poc/entities/shopping-svc/ipfs; do
+            go get "$m@latest"
+          done
+
+      - run: go mod tidy
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go run .
+
+      - name: describe change for the PR body
+        id: describe
+        run: |
+          {
+            echo 'diff<<EOF'
+            git diff -- go.mod go.sum || true
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: open pull request if anything changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "deps: update go-multimodule-poc modules"
+          title: "deps: update go-multimodule-poc modules"
+          body: |
+            Automated dependency update.
+
+            ${{ github.event_name == 'repository_dispatch' && format('Triggered by release of `{0}` `{1}`.', github.event.client_payload.module_path, github.event.client_payload.version) || 'Triggered on schedule/manual dispatch.' }}
+
+            ```diff
+            ${{ steps.describe.outputs.diff }}
+            ```
+          branch: auto-update/go-multimodule-poc
+          delete-branch: true
+          labels: dependencies,automated

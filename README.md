@@ -18,6 +18,21 @@ import (
 )
 ```
 
+## CI and staying current with new releases
+
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) builds, vets, tests,
+  and runs the program on every push/PR to `main`.
+- [`.github/dependabot.yml`](.github/dependabot.yml) checks daily for new
+  tags on any `github.com/abhi4u1947/go-multimodule-poc/...` module and opens
+  a PR bumping `go.mod`/`go.sum`, same as it would for any Go dependency.
+- [`.github/workflows/auto-update.yml`](.github/workflows/auto-update.yml)
+  is the event-driven complement: `go-multimodule-poc`'s release workflow
+  can `repository_dispatch` this repo the moment it tags a new module
+  version (see its `notify consumer repo` step), so a PR shows up
+  immediately instead of waiting for Dependabot's next scheduled run. It
+  also runs on its own daily schedule and via manual dispatch as a fallback,
+  bumping all four modules to `@latest` in that case.
+
 > See [`go-multimodule-poc`'s `docs/NOTE-on-tags.md`](https://github.com/abhi4u1947/go-multimodule-poc/blob/claude/go-module-resolution-poc-1780jc/docs/NOTE-on-tags.md)
 > for the current state of that repo's release tags — until they're pushed
 > to GitHub, `go get`/`go mod tidy` against the *real* remote won't resolve
