@@ -46,7 +46,7 @@ jobs:
           done
 
       - run: go mod tidy
-      - run: go build ./...
+      - run: go build -o /dev/null ./...
       - run: go vet ./...
       - run: go test ./...
       - run: go run .
@@ -65,6 +65,9 @@ jobs:
         with:
           commit-message: "deps: update go-multimodule-poc modules"
           title: "deps: update go-multimodule-poc modules"
+          add-paths: |
+            go.mod
+            go.sum
           body: |
             Automated dependency update.
 
